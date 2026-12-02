@@ -1527,11 +1527,11 @@ footer>div {
 }
 
 #char-michael:checked~.character-index::after {
-    content: "01";
+    content: "02";
 }
 
 #char-franklin:checked~.character-index::after {
-    content: "02";
+    content: "01";
 }
 
 #char-trevor:checked~.character-index::after {

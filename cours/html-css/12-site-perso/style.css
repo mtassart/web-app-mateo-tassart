@@ -53,40 +53,51 @@ x:root {
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+/* MODIFICATION : logo reconstruit en bloc compact, avec le V séparé à droite. */
+/* MODIFICATION : dimensions et alignement du logo pour empêcher le V de recouvrir le nom. */
 .wordmark {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    width: 105px;
+    display: grid;
+    grid-template-columns: auto 28px;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 5px;
+    width: 118px;
+    color: white;
     font-family: "Anton", sans-serif;
-    line-height: 0.75;
+    line-height: 0.82;
     text-transform: uppercase;
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
 }
 
-.wordmark span {
-    font-size: 12px;
-    letter-spacing: 4px;
+.wordmark .wordmark-top {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 9px;
+    letter-spacing: 3px;
 }
 
 .wordmark strong {
-    font-size: 17px;
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 16px;
     letter-spacing: -0.4px;
 }
 
 .wordmark i {
-    position: absolute;
-    right: -1px;
-    top: -8px;
+    /* MODIFICATION : le V est dans sa propre colonne, plus de superposition. */
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
     color: #e7a227;
     font-family: Georgia, serif;
-    font-size: 40px;
+    font-size: 39px;
     font-weight: 900;
     font-style: normal;
     line-height: 1;
-    text-shadow:
-        1px 1px #192719,
-        -1px -1px #192719;
+    -webkit-text-stroke: 1px #fff1c2;
+    text-shadow: 2px 2px #192719;
 }
 
 .main-nav {
@@ -165,7 +176,8 @@ x:root {
             rgba(4, 10, 13, 0.56) 40%,
             rgba(4, 10, 13, 0.03) 72%),
         linear-gradient(0deg, rgba(4, 8, 10, 0.72), transparent 50%),
-        url("/assets/los-santos-sunset.png");
+        /* MODIFICATION : chemin relatif vers l’image sunset fournie dans le dossier du site. */
+        url("los-santos-sunset.png");
     background-position: center;
     background-size: cover;
     transform: scale(1.015);
@@ -382,7 +394,8 @@ section h2 span {
     overflow: hidden;
     background-image:
         linear-gradient(0deg, rgba(8, 7, 5, 0.62), transparent 55%),
-        url("/assets/los-santos-sunset.png");
+        /* MODIFICATION : réutilisation de l’image sunset locale dans la partie Histoire. */
+        url("los-santos-sunset.png");
     background-position: center 52%;
     background-size: cover;
 }

@@ -53,8 +53,6 @@ x:root {
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* MODIFICATION : logo reconstruit en bloc compact, avec le V séparé à droite. */
-/* MODIFICATION : dimensions et alignement du logo pour empêcher le V de recouvrir le nom. */
 .wordmark {
     position: relative;
     display: grid;
@@ -496,64 +494,6 @@ section h2 span {
     background: var(--orange);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .characters {
     overflow: hidden;
     padding: 120px 0 130px;
@@ -656,10 +596,6 @@ section h2 span {
     box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55);
     transition: background 0.3s ease;
 }
-
-
-
-
 
 .portrait span {
     color: rgba(255, 255, 255, 0.05);
@@ -826,18 +762,6 @@ section h2 span {
     background: white;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 footer {
     display: flex;
     align-items: center;
@@ -904,8 +828,6 @@ footer>div {
         background: rgba(12, 12, 11, 0.97);
         transition: opacity 0.2s ease;
     }
-
-
 
     .main-nav a {
         font-family: "Anton", sans-serif;
@@ -1025,20 +947,6 @@ footer>div {
     .map-filters button {
         flex: 0 0 auto;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     .panorama-label {
         bottom: 35px;
@@ -1426,4 +1334,23 @@ footer>div {
     color: white;
     border-color: var(--orange);
     background: var(--orange);
+}
+
+
+/* MODIFICATION : styles des portraits des trois personnages. Les images s'adaptent à la zone et restent en bas du cadre. */
+.static-stage .character-portrait {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+/* MODIFICATION : afficher le portrait correspondant au personnage sélectionné dans les boutons radio. */
+#char-michael:checked~.character-art .portrait-michael,
+#char-franklin:checked~.character-art .portrait-franklin,
+#char-trevor:checked~.character-art .portrait-trevor {
+    display: block;
 }
